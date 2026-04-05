@@ -1,0 +1,63 @@
+/* ============================================================
+   locations.css — Location Cards, Enquiry Modal
+   ============================================================ */
+
+.locations-section { padding: 100px 0; }
+
+/* ===== LOCATION CARDS ===== */
+.location-card { background: #fff; border: 1px solid var(--cream-dark); padding: 30px 20px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; height: 100%; cursor: pointer; }
+.location-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: var(--shadow-gold); }
+.location-card.flagship { border-color: var(--gold); background: linear-gradient(135deg, #fff 0%, var(--cream) 100%); }
+.flagship-badge { position: absolute; top: 0; right: 0; background: var(--gold); color: var(--black); font-family: var(--font-cinzel); font-size: 0.55rem; letter-spacing: 0.1rem; padding: 5px 12px; font-weight: 600; }
+.coming-soon-badge { position: absolute; top: 0; right: 0; background: var(--brown); color: var(--gold-light); font-family: var(--font-cinzel); font-size: 0.55rem; letter-spacing: 0.1rem; padding: 5px 12px; }
+.lc-icon { font-size: 1.5rem; color: var(--gold); margin-bottom: 12px; }
+.lc-hotel { font-family: var(--font-playfair); font-size: 1rem; font-weight: 600; color: var(--dark-brown); margin-bottom: 3px; }
+.lc-city { font-family: var(--font-montserrat); font-size: 0.75rem; color: var(--gold); font-weight: 500; margin-bottom: 2px; }
+.lc-state { font-family: var(--font-montserrat); font-size: 0.65rem; color: var(--text-medium); margin-bottom: 12px; }
+.lc-divider { color: var(--gold); font-size: 0.6rem; margin-bottom: 12px; }
+.lc-enquire-btn {
+    display: inline-block;
+    font-family: var(--font-cinzel);
+    font-size: 0.6rem;
+    letter-spacing: 0.12rem;
+    color: var(--black);
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 7px 18px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+.lc-enquire-btn:hover { background: transparent; color: var(--gold); }
+
+/* ===== LOCATION ENQUIRY MODAL ===== */
+.loc-modal {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 10000;
+    background: var(--dark-brown);
+    padding: 45px 40px;
+    width: 90%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(201,168,76,0.3);
+}
+.loc-modal.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+.loc-modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; opacity: 0; visibility: hidden; transition: all 0.4s ease; backdrop-filter: blur(4px); }
+.loc-modal-backdrop.active { opacity: 1; visibility: visible; }
+.loc-modal-close { position: absolute; top: 15px; right: 20px; background: none; border: none; color: var(--gold); font-size: 1.2rem; cursor: pointer; }
+.loc-modal-ornament { color: var(--gold); text-align: center; font-size: 1rem; margin-bottom: 8px; }
+.loc-modal-title { font-family: var(--font-cinzel); font-size: 1.3rem; color: #fff; text-align: center; margin-bottom: 4px; }
+.loc-modal-hotel { font-family: var(--font-playfair); font-size: 1rem; color: var(--gold); text-align: center; font-style: italic; margin-bottom: 20px; }
+.loc-modal label { font-family: var(--font-montserrat); font-size: 0.6rem; letter-spacing: 0.18rem; color: rgba(255,255,255,0.6); text-transform: uppercase; display: block; margin-bottom: 5px; }
+.loc-modal .booking-input { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.3); color: #fff; }
+.loc-modal .booking-input:focus { border-color: var(--gold); }
+.loc-modal .booking-input option { background: var(--dark-brown); color: #fff; }
+.loc-modal-success { display: none; text-align: center; padding: 30px 20px; }
+.loc-modal-success .success-icon { font-size: 2rem; color: var(--gold); margin-bottom: 12px; }
+.loc-modal-success h4 { font-family: var(--font-playfair); color: #fff; margin-bottom: 8px; font-size: 1.4rem; }
+.loc-modal-success p { font-family: var(--font-cormorant); color: rgba(255,255,255,0.7); font-size: 1.05rem; }

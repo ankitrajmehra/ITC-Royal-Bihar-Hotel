@@ -1,0 +1,407 @@
+<!-- File: hotel/templates/hotel/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ITC Royal Bihar — A Luxury Collection Hotel{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'hotel/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+    <div class="loader-content">
+        <div class="loader-logo">
+            <span class="loader-itc">ITC</span>
+            <span class="loader-name">Royal Bihar</span>
+        </div>
+        <div class="loader-ornament">
+            <div class="loader-line"></div>
+            <div class="loader-diamond">◆</div>
+            <div class="loader-line"></div>
+        </div>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top luxury-navbar" id="mainNavbar">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand luxury-brand" href="{% url 'home' %}">
+            <div class="brand-top">ITC</div>
+            <div class="brand-middle">Royal Bihar</div>
+            <div class="brand-bottom">A LUXURY COLLECTION HOTEL</div>
+        </a>
+        <button class="navbar-toggler luxury-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'rooms' %}">Rooms & Suites</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'dining' %}">Dining</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'spa' %}">Spa</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'gallery' %}">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'locations' %}">Locations</a></li>
+                <li class="nav-item"><a class="nav-link luxury-link" href="{% url 'contact' %}">Contact</a></li>
+                <li class="nav-item ms-3">
+                    <a href="{% url 'rooms' %}" class="btn-luxury-book">Book Now</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer class="luxury-footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <div class="footer-brand">
+                        <div class="footer-brand-itc">ITC</div>
+                        <div class="footer-brand-name">Royal Bihar</div>
+                        <div class="footer-brand-tag">A LUXURY COLLECTION HOTEL</div>
+                    </div>
+                    <p class="footer-desc">Where the grandeur of ancient Bihar meets the pinnacle of modern luxury. An extraordinary sanctuary of opulence in the heart of Patna.</p>
+                    <div class="footer-social">
+    <a href="https://www.facebook.com/share/1Hvbm2DV5E/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/it_ankit_kumar__101?igsh=c29nMm10Y2E3YWRu" target="_blank" title="Instagram — @it_ankit_kumar__101"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/in/ankit-kumar-a3b935253?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" title="LinkedIn — Ankit Kumar"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://www.youtube.com/@ankitrajmehrabkm3388" target="_blank" title="YouTube — Ankit Raj Mehra"><i class="fab fa-youtube"></i></a>
+    <a href="#" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+</div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="footer-heading">Explore</h5>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'rooms' %}">Rooms & Suites</a></li>
+                        <li><a href="{% url 'dining' %}">Dining</a></li>
+                        <li><a href="{% url 'spa' %}">Spa & Wellness</a></li>
+                        <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <h5 class="footer-heading">Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Airport Transfers</a></li>
+                        <li><a href="#">Wedding & Events</a></li>
+                        <li><a href="#">Business Center</a></li>
+                        <li><a href="#">Concierge Services</a></li>
+                        <li><a href="#">Heritage Tours</a></li>
+                        <li><a href="#">Private Dining</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-5">
+                    <h5 class="footer-heading">Contact</h5>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bikram, Patna, Bihar — 804 452, India</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 7859076181</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>ankitkumarbkm2021@gmail.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Check-in: 2:00 PM | Check-out: 12:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-ornament">
+        <div class="footer-line"></div>
+        <div class="footer-diamond">◆</div>
+        <div class="footer-line"></div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="footer-copy">© 2024 ITC Royal Bihar. All Rights Reserved. | CEO: Ankit Kumar Prajapati | CFO: Abhishek Singh Rathore | CTO: Ayushi Parik</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="footer-dev">Developed by <strong>Nisha Institute of Technology (NIT Class)</strong>, Bikram<br>
+                    Developer: <strong>Ankit Kumar Prajapati</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'hotel/js/main.js' %}"></script>
+
+
+<!-- Chatbot Widget -->
+<div id="chatbot-widget">
+
+    <!-- Toggle Button -->
+    <button id="chatbot-toggle" onclick="toggleChat()">
+        <i class="fas fa-comment-dots" id="chat-icon"></i>
+        <i class="fas fa-times" id="chat-close-icon" style="display:none"></i>
+    </button>
+
+    <!-- Chat Box -->
+    <div id="chatbot-box" style="display:none">
+        <div id="chatbot-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar"><i class="fas fa-concierge-bell"></i></div>
+                <div>
+                    <div class="chat-name">Royal Concierge</div>
+                    <div class="chat-status"><span class="online-dot"></span> Online</div>
+                </div>
+            </div>
+        </div>
+        <div id="chatbot-messages">
+            <div class="bot-msg">Namaste! 🙏 ITC Royal Bihar mein aapka swagat hai. Main aapki kaise madad kar sakta hoon?</div>
+        </div>
+        <div id="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Message likhein..." onkeypress="handleKey(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Chatbot CSS -->
+<style>
+#chatbot-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    font-family: 'Montserrat', sans-serif;
+}
+#chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8960c, #d4af37);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.5);
+    transition: all 0.3s ease;
+}
+#chatbot-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(212,175,55,0.7);
+}
+#chatbot-box {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 320px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+#chatbot-header {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    padding: 14px 16px;
+    color: white;
+}
+.chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.chat-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8960c, #d4af37);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+.chat-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #d4af37;
+}
+.chat-status {
+    font-size: 11px;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.online-dot {
+    width: 7px;
+    height: 7px;
+    background: #4caf50;
+    border-radius: 50%;
+    display: inline-block;
+}
+#chatbot-messages {
+    height: 280px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #f9f6f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.bot-msg {
+    background: #fff;
+    border: 1px solid #e8dfc0;
+    color: #333;
+    padding: 10px 13px;
+    border-radius: 14px 14px 14px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 85%;
+    align-self: flex-start;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.user-msg {
+    background: linear-gradient(135deg, #b8960c, #d4af37);
+    color: white;
+    padding: 10px 13px;
+    border-radius: 14px 14px 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 85%;
+    align-self: flex-end;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.typing-msg {
+    background: #fff;
+    border: 1px solid #e8dfc0;
+    padding: 10px 13px;
+    border-radius: 14px 14px 14px 0;
+    font-size: 13px;
+    align-self: flex-start;
+    color: #999;
+}
+#chatbot-input-area {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+#chatbot-input {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+}
+#chatbot-input:focus {
+    border-color: #d4af37;
+}
+#chatbot-input-area button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8960c, #d4af37);
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s;
+}
+#chatbot-input-area button:hover {
+    transform: scale(1.1);
+}
+</style>
+
+<!-- Chatbot JS -->
+<script>
+function toggleChat() {
+    const box = document.getElementById('chatbot-box');
+    const openIcon = document.getElementById('chat-icon');
+    const closeIcon = document.getElementById('chat-close-icon');
+    const isOpen = box.style.display === 'block';
+    box.style.display = isOpen ? 'none' : 'block';
+    openIcon.style.display = isOpen ? 'inline' : 'none';
+    closeIcon.style.display = isOpen ? 'none' : 'inline';
+    if (!isOpen) {
+        document.getElementById('chatbot-input').focus();
+        scrollToBottom();
+    }
+}
+
+function handleKey(e) {
+    if (e.key === 'Enter') sendMessage();
+}
+
+function scrollToBottom() {
+    const msgs = document.getElementById('chatbot-messages');
+    msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendMessage() {
+    const input = document.getElementById('chatbot-input');
+    const message = input.value.trim();
+    if (!message) return;
+
+    const msgs = document.getElementById('chatbot-messages');
+
+    // User message
+    msgs.innerHTML += `<div class="user-msg">${message}</div>`;
+    input.value = '';
+    scrollToBottom();
+
+    // Typing indicator
+    const typingId = 'typing-' + Date.now();
+    msgs.innerHTML += `<div class="typing-msg" id="${typingId}">typing...</div>`;
+    scrollToBottom();
+
+    fetch("{% url 'chatbot' %}", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}',
+        },
+        body: JSON.stringify({ message: message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById(typingId).remove();
+        msgs.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+        scrollToBottom();
+    })
+    .catch(() => {
+        document.getElementById(typingId).remove();
+        msgs.innerHTML += `<div class="bot-msg">Sorry, kuch error hua. Please dobara try karein.</div>`;
+        scrollToBottom();
+    });
+}
+</script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

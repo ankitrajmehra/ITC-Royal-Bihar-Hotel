@@ -1,0 +1,103 @@
+<!-- File: hotel/templates/hotel/spa.html -->
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}Spa & Wellness — ITC Royal Bihar{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920&q=80" alt="Spa">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">WELLNESS & REJUVENATION</div>
+        <h1 class="page-hero-title">Kaya Kalp Royal Spa</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="spa-section">
+    <div class="container">
+        <div class="row align-items-center mb-6">
+            <div class="col-lg-6 mb-4">
+                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Spa Interior" class="about-img">
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <div class="section-label">OUR PHILOSOPHY</div>
+                <h2 class="section-title">The Ancient Science<br><em>of Total Wellbeing</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+                <p class="section-text">Kaya Kalp — meaning 'transformation of the body' in Sanskrit — is ITC's celebrated wellness sanctuary. Our spa draws from 5,000 years of Ayurvedic wisdom, combining ancient healing techniques with modern therapeutic sciences.</p>
+                <p class="section-text">Spanning over 10,000 square feet, our spa features 14 private treatment suites, a hydrotherapy pool, steam rooms infused with Himalayan herbs, and a dedicated yoga pavilion overlooking our garden sanctuary.</p>
+            </div>
+        </div>
+        <div class="text-center my-5">
+            <div class="section-label">SPA MENU</div>
+            <h2 class="section-title">Our Signature<br><em>Treatments</em></h2>
+            <div class="gold-divider"><span>◆</span></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="spa-treatment-card">
+                    <div class="stc-icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Royal Abhyanga</h4>
+                    <p class="stc-duration">90 Minutes | ₹12,000</p>
+                    <p>A full-body Ayurvedic massage using warm herbal oils, synchronized movements by two therapists, and marma point activation to restore the body's vital energy.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="spa-treatment-card">
+                    <div class="stc-icon"><i class="fas fa-spa"></i></div>
+                    <h4>Shirodhara — The Mind Ritual</h4>
+                    <p class="stc-duration">60 Minutes | ₹9,500</p>
+                    <p>Ancient Ayurvedic therapy where a continuous stream of warm, herb-infused oil flows over the forehead's third-eye chakra, inducing deep meditative calm.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="spa-treatment-card">
+                    <div class="stc-icon"><i class="fas fa-fire"></i></div>
+                    <h4>Hot Stone Chakra Therapy</h4>
+                    <p class="stc-duration">75 Minutes | ₹10,500</p>
+                    <p>Basalt volcanic stones, heated to precise temperatures and infused with Himalayan salt, are placed on the body's seven chakra points for deep muscle healing.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="spa-treatment-card">
+                    <div class="stc-icon"><i class="fas fa-tint"></i></div>
+                    <h4>Gold & Saffron Facial</h4>
+                    <p class="stc-duration">60 Minutes | ₹15,000</p>
+                    <p>A regal facial treatment using 24-karat gold leaf and rare Kashmiri saffron — the most precious ingredients in Indian beauty traditions — for luminous, ageless skin.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="spa-treatment-card">
+                    <div class="stc-icon"><i class="fas fa-heart"></i></div>
+                    <h4>Couples' Harmony Ritual</h4>
+                    <p class="stc-duration">120 Minutes | ₹28,000</p>
+                    <p>A shared journey for two — beginning with a rose petal foot bath, followed by synchronized full-body massages in a private suite overlooking the garden.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="spa-treatment-card">
+                    <div class="stc-icon"><i class="fas fa-sun"></i></div>
+                    <h4>Panchakarma Detox</h4>
+                    <p class="stc-duration">Half Day | ₹35,000</p>
+                    <p>The ultimate Ayurvedic cleanse — a comprehensive five-action detoxification protocol prescribed by our resident Ayurvedic physician for complete systemic renewal.</p>
+                </div>
+            </div>
+        </div>
+        <div class="spa-facilities mt-5">
+            <div class="text-center mb-4">
+                <h3 class="section-title">Spa <em>Facilities</em></h3>
+                <div class="gold-divider"><span>◆</span></div>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-lg-2 col-md-4 col-6"><div class="spa-facility"><i class="fas fa-swimming-pool"></i><span>Hydrotherapy Pool</span></div></div>
+                <div class="col-lg-2 col-md-4 col-6"><div class="spa-facility"><i class="fas fa-fire-alt"></i><span>Sauna & Steam</span></div></div>
+                <div class="col-lg-2 col-md-4 col-6"><div class="spa-facility"><i class="fas fa-dumbbell"></i><span>Fitness Centre</span></div></div>
+                <div class="col-lg-2 col-md-4 col-6"><div class="spa-facility"><i class="fas fa-pray"></i><span>Yoga Pavilion</span></div></div>
+                <div class="col-lg-2 col-md-4 col-6"><div class="spa-facility"><i class="fas fa-leaf"></i><span>Herbal Garden</span></div></div>
+                <div class="col-lg-2 col-md-4 col-6"><div class="spa-facility"><i class="fas fa-water"></i><span>Relaxation Pool</span></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

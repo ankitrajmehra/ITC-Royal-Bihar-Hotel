@@ -1,0 +1,121 @@
+<!-- File: hotel/templates/hotel/gallery.html -->
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}Gallery — ITC Royal Bihar{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=80" alt="Gallery">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">VISUAL JOURNEY</div>
+        <h1 class="page-hero-title">Gallery</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="gallery-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">OUR WORLD</div>
+            <h2 class="section-title">
+                Captured Moments of<br><em>Extraordinary Beauty</em>
+            </h2>
+            <div class="gold-divider"><span>◆</span></div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            {% for img in images %}
+            <div class="gallery-item" onclick="openLightbox('{{ img.url|escapejs }}', '{{ img.caption|escapejs }}')">
+
+                <img src="{{ img.url }}" alt="{{ img.caption }}" loading="lazy">
+
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-caption">{{ img.caption }}</div>
+                    <div class="gallery-item-icon">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✖</button>
+    <button class="lightbox-prev" onclick="lightboxPrev()">◀</button>
+    <button class="lightbox-next" onclick="lightboxNext()">▶</button>
+
+    <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+</div>
+
+<div class="lightbox-backdrop" id="lightboxBackdrop" onclick="closeLightbox()"></div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const galleryImages = [
+        {% for img in images %}
+        {
+            url: "{{ img.url|escapejs }}",
+            caption: "{{ img.caption|escapejs }}"
+        }{% if not forloop.last %},{% endif %}
+        {% empty %}
+        []
+        {% endfor %}
+    ];
+    let currentLightboxIndex = 0;
+
+    function openLightbox(url, caption) {
+        currentLightboxIndex = galleryImages.findIndex(img => img.url === url);
+
+        document.getElementById('lightboxImg').src = url;
+        document.getElementById('lightboxCaption').textContent = caption;
+
+        document.getElementById('lightbox').classList.add('active');
+        document.getElementById('lightboxBackdrop').classList.add('active');
+
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.getElementById('lightboxBackdrop').classList.remove('active');
+
+        document.body.style.overflow = '';
+    }
+
+    function lightboxPrev() {
+        currentLightboxIndex =
+            (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+        updateLightbox();
+    }
+
+    function lightboxNext() {
+        currentLightboxIndex =
+            (currentLightboxIndex + 1) % galleryImages.length;
+        updateLightbox();
+    }
+
+    function updateLightbox() {
+        const img = galleryImages[currentLightboxIndex];
+
+        document.getElementById('lightboxImg').src = img.url;
+        document.getElementById('lightboxCaption').textContent = img.caption;
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lightboxPrev();
+        if (e.key === 'ArrowRight') lightboxNext();
+    });
+</script>
+{% endblock %}

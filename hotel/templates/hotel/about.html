@@ -1,0 +1,82 @@
+<!-- File: hotel/templates/hotel/about.html -->
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}About — ITC Royal Bihar{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1920&q=80" alt="About">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">OUR STORY</div>
+        <h1 class="page-hero-title">About ITC Royal Bihar</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="about-story-section">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6 mb-4">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80" alt="Hotel" class="about-img">
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <div class="section-label">OUR HERITAGE</div>
+                <h2 class="section-title">Born from the<br><em>Land of Empires</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+                <p class="section-text">ITC Royal Bihar rises from the very soil that once cradled the Mauryan and Gupta empires — the greatest civilizations the ancient world had ever seen. Our hotel is not just a building; it is a living tribute to Bihar's unparalleled historical legacy.</p>
+                <p class="section-text">Commissioned to honor the state's glorious past while ushering in a new era of world-class hospitality, ITC Royal Bihar stands as Bihar's most prestigious address — a destination where history, culture, and uncompromising luxury converge.</p>
+            </div>
+        </div>
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6 order-lg-2 mb-4">
+                <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?w=800&q=80" alt="Architecture" class="about-img">
+            </div>
+            <div class="col-lg-6 order-lg-1 pe-lg-5">
+                <div class="section-label">ARCHITECTURE & DESIGN</div>
+                <h2 class="section-title">A Masterpiece<br><em>of Indian Artistry</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+                <p class="section-text">Every inch of ITC Royal Bihar has been conceived by India's most celebrated architects and interior designers. The façade draws inspiration from the Lion Capital of Ashoka, while the interiors celebrate the intricate Madhubani art forms of Bihar.</p>
+                <p class="section-text">Hand-selected Rajasthani marble, hand-carved teak from Kerala, and bespoke gold fixtures combine to create spaces of breathtaking magnificence — a visual symphony that resonates with India's artistic soul.</p>
+            </div>
+        </div>
+        <div class="about-team-section">
+            <div class="text-center mb-5">
+                <div class="section-label">LEADERSHIP</div>
+                <h2 class="section-title">The Visionaries<br><em>Behind the Vision</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+            </div>
+            <div class="row justify-content-center g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-avatar">AKP</div>
+                        <h4>Ankit Kumar Prajapati</h4>
+                        <p class="team-role">Chief Executive Officer</p>
+                        <div class="team-divider">◆</div>
+                        <p class="team-desc">A visionary leader with over two decades in luxury hospitality, Ankit has shaped ITC Royal Bihar into a landmark of excellence and cultural pride.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-avatar">ASR</div>
+                        <h4>Abhishek Singh Rathore</h4>
+                        <p class="team-role">Chief Financial Officer</p>
+                        <div class="team-divider">◆</div>
+                        <p class="team-desc">A financial strategist of unmatched acumen, Abhishek ensures ITC Royal Bihar's sustained growth while maintaining its commitment to guest excellence.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-avatar">AP</div>
+                        <h4>Ayushi Parik</h4>
+                        <p class="team-role">Chief Technology Officer</p>
+                        <div class="team-divider">◆</div>
+                        <p class="team-desc">Ayushi leads the digital transformation of ITC Royal Bihar, seamlessly integrating cutting-edge technology with the timeless art of luxury hospitality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

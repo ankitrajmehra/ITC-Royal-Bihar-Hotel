@@ -1,0 +1,449 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}ITC Royal Bihar — A Luxury Collection Hotel, Patna{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-bg">
+        <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="ITC Royal Bihar" class="hero-img">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-ornament-top">
+            <div class="ornament-line"></div>
+            <span>◆</span>
+            <div class="ornament-line"></div>
+        </div>
+        <p class="hero-tagline-top">WELCOME TO</p>
+        <h1 class="hero-title">ITC Royal Bihar</h1>
+        <p class="hero-subtitle">A Luxury Collection Hotel</p>
+        <p class="hero-location"><i class="fas fa-map-marker-alt"></i> Bikram, Patna, Bihar, India</p>
+        <div class="hero-ornament-bottom">
+            <div class="ornament-line"></div>
+            <span>◆</span>
+            <div class="ornament-line"></div>
+        </div>
+        <div class="hero-buttons">
+            <a href="{% url 'rooms' %}" class="btn-hero-primary">Book Your Stay</a>
+            <a href="{% url 'about' %}" class="btn-hero-secondary">Discover More</a>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator">
+        <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll to Explore</span>
+    </div>
+</section>
+
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <div class="welcome-img-wrap">
+                    <img src="https://images.pexels.com/photos/1579253/pexels-photo-1579253.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Luxury Interior" class="welcome-main-img">
+                    <div class="welcome-badge">
+                        <span class="badge-num">5</span>
+                        <span class="badge-star">★</span>
+                        <span class="badge-text">Luxury</span>
+                    </div>
+                    <img src="https://images.pexels.com/photos/2869215/pexels-photo-2869215.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Detail" class="welcome-accent-img">
+                </div>
+            </div>
+            <div class="col-lg-7 ps-lg-5">
+                <div class="section-label">ABOUT ITC ROYAL BIHAR</div>
+                <h2 class="section-title">Where Bihar's Heritage<br><em>Meets Eternal Luxury</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+                <p class="section-text">Nestled along the sacred banks of the Ganges, ITC Royal Bihar is a monument to the ancient grandeur of Magadha — a land that gave the world its first great empire. Every corner of our hotel breathes the cultural richness of Bihar, woven seamlessly with world-class modern luxury.</p>
+                <p class="section-text">From the hand-carved sandstone pillars inspired by the Mauryan era to the curated collection of Madhubani art gracing our walls, every element is a tribute to Bihar's magnificent legacy.</p>
+                <div class="welcome-features">
+                    <div class="wf-item"><i class="fas fa-crown"></i><span>Royal Suites</span></div>
+                    <div class="wf-item"><i class="fas fa-utensils"></i><span>Fine Dining</span></div>
+                    <div class="wf-item"><i class="fas fa-spa"></i><span>Ayurvedic Spa</span></div>
+                    <div class="wf-item"><i class="fas fa-swimming-pool"></i><span>Infinity Pool</span></div>
+                </div>
+                <a href="{% url 'about' %}" class="btn-luxury-gold mt-4">Explore Our Story</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms Preview -->
+<section class="rooms-preview-section">
+    <div class="rp-bg">
+        <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="bg">
+        <div class="rp-overlay"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="text-center mb-5">
+            <div class="section-label light">OUR ACCOMMODATIONS</div>
+            <h2 class="section-title light">Rooms & Suites</h2>
+            <div class="gold-divider light"><span>◆</span></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="room-card">
+                    <div class="room-card-img">
+                        <img src="https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Royal Suite">
+                        <div class="room-card-price">From ₹45,000/night</div>
+                    </div>
+                    <div class="room-card-body">
+                        <h4>Royal Suite</h4>
+                        <p>Panoramic Ganges views with handcrafted Indian artistry</p>
+                        <a href="{% url 'rooms' %}" class="room-card-btn">View Suite</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="room-card">
+                    <div class="room-card-img">
+                        <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Presidential Suite">
+                        <div class="room-card-price">From ₹85,000/night</div>
+                    </div>
+                    <div class="room-card-body">
+                        <h4>Presidential Suite</h4>
+                        <p>The ultimate in luxury with private butler service</p>
+                        <a href="{% url 'rooms' %}" class="room-card-btn">View Suite</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="room-card">
+                    <div class="room-card-img">
+                        <img src="https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Luxury King">
+                        <div class="room-card-price">From ₹18,000/night</div>
+                    </div>
+                    <div class="room-card-body">
+                        <h4>Luxury King Room</h4>
+                        <p>Gold-accented interiors with skyline panoramas</p>
+                        <a href="{% url 'rooms' %}" class="room-card-btn">View Room</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'rooms' %}" class="btn-luxury-gold">View All Rooms</a>
+        </div>
+    </div>
+</section>
+
+<!-- Dining Preview -->
+<section class="dining-preview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="section-label">CULINARY EXCELLENCE</div>
+                <h2 class="section-title">A Royal Feast<br><em>Awaits You</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+                <p class="section-text">Our culinary temples celebrate the rich gastronomic legacy of Bihar and the world. From the royal Champaran meat curry to contemporary French cuisine — every plate is a masterpiece crafted by our award-winning chefs.</p>
+                <div class="dining-highlights">
+                    <div class="dh-item">
+                        <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Fine Dining">
+                        <span>Fine Dining</span>
+                    </div>
+                    <div class="dh-item">
+                        <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Rooftop Bar">
+                        <span>Rooftop Bar</span>
+                    </div>
+                    <div class="dh-item">
+                        <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Afternoon Tea">
+                        <span>Royal Tea</span>
+                    </div>
+                </div>
+                <a href="{% url 'dining' %}" class="btn-luxury-gold mt-4">Explore Dining</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="dining-img-grid">
+                    <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dining" class="dining-main-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Spa Preview -->
+<section class="spa-preview-section">
+    <div class="spa-bg">
+        <img src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Spa">
+        <div class="spa-overlay"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-6 text-end">
+                <div class="section-label light">WELLNESS & REJUVENATION</div>
+                <h2 class="section-title light">Kaya Kalp<br><em>Royal Spa</em></h2>
+                <div class="gold-divider light justify-content-end"><span>◆</span></div>
+                <p class="section-text light">Embark on a transcendent wellness journey at Kaya Kalp — drawing from ancient Ayurvedic wisdom and modern therapeutic science. Let our master healers restore your mind, body, and spirit.</p>
+                <a href="{% url 'spa' %}" class="btn-luxury-outline mt-3">Discover the Spa</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">GUEST EXPERIENCES</div>
+            <h2 class="section-title">Words of Our<br><em>Esteemed Guests</em></h2>
+            <div class="gold-divider"><span>◆</span></div>
+        </div>
+
+        <style>
+        .testimonials-carousel { position: relative; overflow: hidden; }
+        .testimonial-slide { display: none; }
+        .testimonial-slide.active { display: block; }
+        .testimonial-card {
+            background: #fff;
+            border: 1px solid #e8dfc0;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .testi-quote {
+            font-size: 80px;
+            color: #d4af37;
+            line-height: 0.5;
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+        }
+        .testi-text {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+        .testi-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .testi-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b8960c, #d4af37);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .testi-name { font-weight: 700; color: #1a1a1a; font-size: 15px; }
+        .testi-role { color: #999; font-size: 13px; }
+        .testi-stars { color: #d4af37; font-size: 14px; margin-top: 3px; }
+        .testi-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .testi-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #d4af37;
+            background: transparent;
+            color: #d4af37;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .testi-btn:hover { background: #d4af37; color: white; }
+        .testi-dots { display: flex; gap: 8px; }
+        .testi-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .testi-dot.active { background: #d4af37; }
+        </style>
+
+        <div class="testimonials-carousel" id="testimonialsCarousel">
+            <div class="testimonial-slide active">
+                <div class="testimonial-card">
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">An experience that transcends mere luxury. The Royal Suite's view of the Ganges at dawn is something I will carry in my heart forever. The staff's warmth embodied the spirit of Bihar's hospitality.</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">RV</div>
+                        <div>
+                            <div class="testi-name">Rajiv Verma</div>
+                            <div class="testi-role">CEO, Mumbai</div>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <div class="testimonial-card">
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">The Kaya Kalp Spa experience was transformative. Ancient Ayurvedic rituals performed with such mastery — I emerged renewed. ITC Royal Bihar is not a hotel; it is a pilgrimage to luxury.</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">PS</div>
+                        <div>
+                            <div class="testi-name">Priya Sharma</div>
+                            <div class="testi-role">Wellness Expert, Delhi</div>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <div class="testimonial-card">
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">Our wedding here was the stuff of legends. The grand ballroom, the floral arrangements, the culinary spread — every detail was executed to absolute perfection. Bihar has never seen such splendor.</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">AK</div>
+                        <div>
+                            <div class="testi-name">Arjun & Kavita</div>
+                            <div class="testi-role">Newlyweds, Patna</div>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <div class="testimonial-card">
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">The Presidential Suite redefined my understanding of luxury. From the private jacuzzi overlooking the gardens to the 24-hour butler — this is how royalty must have lived. Simply magnificent.</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">MR</div>
+                        <div>
+                            <div class="testi-name">Mohammed Rizwan</div>
+                            <div class="testi-role">Business Magnate, Hyderabad</div>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="testi-controls">
+            <button class="testi-btn" id="testiPrev"><i class="fas fa-chevron-left"></i></button>
+            <div class="testi-dots" id="testiDots"></div>
+            <button class="testi-btn" id="testiNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dotsContainer = document.getElementById('testiDots');
+    let current = 0;
+
+    // Dots banao
+    slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goTo(i);
+        dotsContainer.appendChild(dot);
+    });
+
+    function goTo(n) {
+        slides[current].classList.remove('active');
+        dotsContainer.children[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dotsContainer.children[current].classList.add('active');
+    }
+
+    document.getElementById('testiPrev').onclick = () => goTo(current - 1);
+    document.getElementById('testiNext').onclick = () => goTo(current + 1);
+
+    // Auto slide har 5 second
+    setInterval(() => goTo(current + 1), 5000);
+})();
+</script>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="stats-bg">
+        <img src="https://images.pexels.com/photos/189296/pexels-photo-189296.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Stats">
+        <div class="stats-overlay"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row text-center">
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-num" data-target="250">0</div>
+                    <div class="stat-label">Luxury Suites</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-num" data-target="12">0</div>
+                    <div class="stat-label">Dining Venues</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-num" data-target="98">0</div>
+                    <div class="stat-label">% Guest Satisfaction</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6 mb-4">
+                <div class="stat-item">
+                    <div class="stat-num" data-target="50">0</div>
+                    <div class="stat-label">Spa Treatments</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Booking Bar -->
+<section class="booking-bar-section">
+    <div class="container">
+        <div class="booking-bar">
+            <div class="booking-bar-title">Reserve Your Royal Experience</div>
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-6">
+                    <label>Check-In</label>
+                    <input type="date" class="booking-input" id="checkIn">
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <label>Check-Out</label>
+                    <input type="date" class="booking-input" id="checkOut">
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <label>Guests</label>
+                    <select class="booking-input">
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4+ Guests</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <label>Room Type</label>
+                    <select class="booking-input">
+                        <option>All Rooms</option>
+                        <option>Royal Suite</option>
+                        <option>Presidential Suite</option>
+                        <option>Luxury King</option>
+                    </select>
+                </div>
+                <div class="col-lg-2">
+                    <button class="btn-booking-check" onclick="window.location.href='{% url 'rooms' %}'">Check Availability</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

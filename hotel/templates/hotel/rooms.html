@@ -1,0 +1,187 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}Rooms & Suites — ITC Royal Bihar{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1920&q=80" alt="Rooms">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">ACCOMMODATIONS</div>
+        <h1 class="page-hero-title">Rooms & Suites</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="rooms-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">YOUR SANCTUARY</div>
+            <h2 class="section-title">Select Your<br><em>Royal Residence</em></h2>
+            <div class="gold-divider"><span>◆</span></div>
+            <p class="section-text mx-auto" style="max-width:600px">Each accommodation at ITC Royal Bihar is a world unto itself — a private realm of comfort, art, and unparalleled service.</p>
+        </div>
+        <div class="row g-5">
+            {% for room in rooms %}
+            <div class="col-lg-6">
+                <div class="room-detail-card">
+                    <div class="rdc-img-wrap">
+                        <img src="{{ room.image }}" alt="{{ room.name }}">
+                        <div class="rdc-price">{{ room.price }}<span>/night</span></div>
+                    </div>
+                    <div class="rdc-body">
+                        <h3 class="rdc-title">{{ room.name }}</h3>
+                        <div class="rdc-size"><i class="fas fa-expand-arrows-alt"></i> {{ room.size }}</div>
+                        <p class="rdc-desc">{{ room.description }}</p>
+                        <div class="rdc-amenities">
+                            <span><i class="fas fa-wifi"></i> WiFi</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-bath"></i> Jacuzzi</span>
+                            <span><i class="fas fa-concierge-bell"></i> Butler</span>
+                            <span><i class="fas fa-tv"></i> Smart TV</span>
+                            <span><i class="fas fa-cocktail"></i> Mini Bar</span>
+                        </div>
+                        <button class="btn-luxury-gold w-100 mt-3" onclick="showBookingModal('{{ room.name }}', '{{ room.price }}')">Book This {{ room.name }}</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="luxury-modal" id="bookingModal">
+    <div class="luxury-modal-box">
+        <button class="modal-close" onclick="closeBookingModal()"><i class="fas fa-times"></i></button>
+        <div class="modal-ornament">◆</div>
+        <h3 class="modal-title">Reserve Your Suite</h3>
+        <p class="modal-subtitle" id="modalRoomName"></p>
+        <div class="modal-price" id="modalPrice"></div>
+
+        <!-- Hidden input — room naam store karne ke liye -->
+        <input type="hidden" id="modalRoomNameHidden">
+
+        <!-- Sabhi inputs ko IDs diye hain -->
+        <div class="row g-3 mt-3">
+            <div class="col-6">
+                <input type="text" id="bFirstName" class="booking-input" placeholder="First Name">
+            </div>
+            <div class="col-6">
+                <input type="text" id="bLastName" class="booking-input" placeholder="Last Name">
+            </div>
+            <div class="col-6">
+                <input type="date" id="bCheckIn" class="booking-input">
+            </div>
+            <div class="col-6">
+                <input type="date" id="bCheckOut" class="booking-input">
+            </div>
+            <div class="col-12">
+                <input type="email" id="bEmail" class="booking-input" placeholder="Email Address">
+            </div>
+            <div class="col-12">
+                <input type="tel" id="bPhone" class="booking-input" placeholder="Phone Number">
+            </div>
+            <div class="col-12">
+                <button class="btn-luxury-gold w-100" onclick="confirmBooking()">Confirm Reservation</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop-luxury" id="modalBackdrop" onclick="closeBookingModal()"></div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function showBookingModal(name, price) {
+        document.getElementById('modalRoomName').textContent = name;
+        document.getElementById('modalPrice').textContent = price + ' per night';
+        document.getElementById('modalRoomNameHidden').value = name;
+        document.getElementById('bookingModal').classList.add('active');
+        document.getElementById('modalBackdrop').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+        document.getElementById('bookingModal').classList.remove('active');
+        document.getElementById('modalBackdrop').classList.remove('active');
+        document.body.style.overflow = '';
+        ['bFirstName','bLastName','bCheckIn','bCheckOut','bEmail','bPhone'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+    }
+
+    function confirmBooking() {
+        const firstName = document.getElementById('bFirstName').value.trim();
+        const lastName  = document.getElementById('bLastName').value.trim();
+        const checkIn   = document.getElementById('bCheckIn').value;
+        const checkOut  = document.getElementById('bCheckOut').value;
+        const email     = document.getElementById('bEmail').value.trim();
+        const phone     = document.getElementById('bPhone').value.trim();
+        const roomName  = document.getElementById('modalRoomNameHidden').value;
+
+        if (!firstName || !lastName || !checkIn || !checkOut || !email || !phone) {
+            alert('⚠️ Kripya sabhi fields fill karein.');
+            return;
+        }
+
+        if (new Date(checkOut) <= new Date(checkIn)) {
+            alert('⚠️ Check-Out date, Check-In date ke baad honi chahiye.');
+            return;
+        }
+
+        const confirmBtn = document.querySelector('#bookingModal .btn-luxury-gold');
+        confirmBtn.textContent = 'Processing...';
+        confirmBtn.disabled = true;
+
+        fetch("{% url 'book_room' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+            body: JSON.stringify({
+                room_name:  roomName,
+                first_name: firstName,
+                last_name:  lastName,
+                email:      email,
+                phone:      phone,
+                check_in:   checkIn,
+                check_out:  checkOut,
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(`✅ Booking Confirmed!\n\nReference Number: ${data.booking_reference}\n\nHamari team aapko jaldi contact karegi.`);
+                closeBookingModal();
+            } else {
+                alert('❌ Error: ' + data.error);
+            }
+        })
+        .catch(() => {
+            alert('❌ Network error. Kripya dobara try karein.');
+        })
+        .finally(() => {
+            confirmBtn.textContent = 'Confirm Reservation';
+            confirmBtn.disabled = false;
+        });
+    }
+</script>
+{% endblock %}

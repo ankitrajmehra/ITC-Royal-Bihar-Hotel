@@ -1,0 +1,44 @@
+<!-- File: hotel/templates/hotel/locations.html -->
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}Locations — ITC Royal Bihar{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1920&q=80" alt="India">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">ACROSS INDIA</div>
+        <h1 class="page-hero-title">Our Locations</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="locations-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">INDIA'S LUXURY NETWORK</div>
+            <h2 class="section-title">ITC Hotels — <em>Across Every State</em></h2>
+            <div class="gold-divider"><span>◆</span></div>
+            <p class="section-text mx-auto" style="max-width:600px">From the Himalayas to the Indian Ocean — ITC's legendary luxury graces every corner of our magnificent nation.</p>
+        </div>
+        <div class="row g-4">
+            {% for loc in locations %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="location-card {% if loc.status == 'Flagship' %}flagship{% endif %}">
+                    {% if loc.status == 'Flagship' %}<div class="flagship-badge">Flagship</div>{% endif %}
+                    {% if loc.status == 'Coming Soon' %}<div class="coming-soon-badge">Coming Soon</div>{% endif %}
+                    <div class="lc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h5 class="lc-hotel">{{ loc.hotel }}</h5>
+                    <p class="lc-city">{{ loc.city }}</p>
+                    <p class="lc-state">{{ loc.state }}</p>
+                    <div class="lc-divider">◆</div>
+                    <a href="{% url 'contact' %}" class="lc-link">Enquire Now</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

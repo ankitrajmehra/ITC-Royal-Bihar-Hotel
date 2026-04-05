@@ -1,0 +1,122 @@
+<!-- File: hotel/templates/hotel/contact.html -->
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}Contact — ITC Royal Bihar{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=1920&q=80" alt="Contact">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">GET IN TOUCH</div>
+        <h1 class="page-hero-title">Contact Us</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        {% if success %}
+        <div class="success-message text-center mb-5">
+            <div class="success-icon">◆</div>
+            <h3>Your Message Has Been Received</h3>
+            <p>Our concierge team will contact you within 2 hours. Welcome to the world of ITC Royal Bihar.</p>
+        </div>
+        {% endif %}
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="section-label">REACH US</div>
+                <h2 class="section-title">We Are <em>At Your Service</em></h2>
+                <div class="gold-divider"><span>◆</span></div>
+                <div class="contact-info-cards">
+                    <div class="cic-item">
+                        <div class="cic-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h6>Address</h6>
+                            <p>ITC Royal Bihar, Bikram, Patna<br>Bihar — 804 452, India</p>
+                        </div>
+                    </div>
+                    <div class="cic-item">
+                        <div class="cic-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h6>Telephone</h6>
+                            <p>+91 7869076181</p>
+                            <p>Reservations: +91 7869076181</p>
+                        </div>
+                    </div>
+                    <div class="cic-item">
+                        <div class="cic-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h6>Email</h6>
+                            <p>ankitkumarbkm2021@gmail.com</p>
+                            <p>reservations@itcroyalbihar.com</p>
+                        </div>
+                    </div>
+                    <div class="cic-item">
+                        <div class="cic-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h6>Reception Hours</h6>
+                            <p>24 Hours | 7 Days a Week</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map mt-4">
+                    <iframe src="https://maps.google.com/maps?q=Bikram,Patna,Bihar,India&output=embed" width="100%" height="250" style="border:0;border-radius:4px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="contact-form-wrap">
+                    <div class="section-label">SEND A MESSAGE</div>
+                    <h3 class="section-title">Write to <em>Our Concierge</em></h3>
+                    <div class="gold-divider"><span>◆</span></div>
+                    <form method="POST" id="contactForm" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label-luxury">First Name *</label>
+                                <input type="text" name="first_name" class="booking-input" id="firstName" required>
+                                <div class="invalid-feedback-luxury" id="firstNameError"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-luxury">Last Name *</label>
+                                <input type="text" name="last_name" class="booking-input" id="lastName" required>
+                                <div class="invalid-feedback-luxury" id="lastNameError"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-luxury">Email Address *</label>
+                                <input type="email" name="email" class="booking-input" id="emailField" required>
+                                <div class="invalid-feedback-luxury" id="emailError"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-luxury">Phone Number</label>
+                                <input type="tel" name="phone" class="booking-input">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-luxury">Subject *</label>
+                                <select name="subject" class="booking-input" id="subjectField" required>
+                                    <option value="">Select a Subject</option>
+                                    <option>Room Reservation</option>
+                                    <option>Dining Reservation</option>
+                                    <option>Spa Booking</option>
+                                    <option>Wedding & Events</option>
+                                    <option>Corporate Enquiry</option>
+                                    <option>General Enquiry</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-luxury">Your Message *</label>
+                                <textarea name="message" class="booking-input" id="messageField" rows="5" required placeholder="How may we assist you?"></textarea>
+                                <div class="invalid-feedback-luxury" id="messageError"></div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-luxury-gold w-100" id="submitBtn">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+<!-- File: hotel/templates/hotel/dining.html -->
+{% extends 'hotel/base.html' %}
+{% load static %}
+{% block title %}Dining — ITC Royal Bihar{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80" alt="Dining">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <div class="section-label light">CULINARY ARTISTRY</div>
+        <h1 class="page-hero-title">Dining</h1>
+        <div class="gold-divider light"><span>◆</span></div>
+    </div>
+</section>
+
+<section class="dining-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">OUR RESTAURANTS</div>
+            <h2 class="section-title">A Journey Through<br><em>Flavours & Cultures</em></h2>
+            <div class="gold-divider"><span>◆</span></div>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="dining-venue-card">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Peshwari">
+                    <div class="dvc-body">
+                        <div class="dvc-tag">Signature Restaurant</div>
+                        <h3>Peshwari — The Grand Durbar</h3>
+                        <div class="gold-divider"><span>◆</span></div>
+                        <p>Bihar's most celebrated dining destination, Peshwari recreates the legendary feasts of the Mauryan court. North-west frontier cuisine elevated to an art form — slow-cooked in clay tandoors, seasoned with heritage spice blends.</p>
+                        <div class="dvc-timing"><i class="far fa-clock"></i> Lunch: 12:30–3:00 PM | Dinner: 7:00–11:30 PM</div>
+                        <div class="dvc-dress"><i class="fas fa-tshirt"></i> Smart Casual to Formal</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="dining-venue-card">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80" alt="Dum Pukht">
+                    <div class="dvc-body">
+                        <div class="dvc-tag">Heritage Dining</div>
+                        <h3>Dum Pukht Biryani</h3>
+                        <div class="gold-divider"><span>◆</span></div>
+                        <p>An ode to the slow-cooking traditions of Nawabi cuisine. Each biryani is sealed in a handi with dough and slow-cooked over embers — a two-century-old art form brought to life in every aromatic serving.</p>
+                        <div class="dvc-timing"><i class="far fa-clock"></i> Dinner Only: 7:00–11:00 PM</div>
+                        <div class="dvc-dress"><i class="fas fa-tshirt"></i> Smart Formal</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="dining-venue-card">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" alt="Pavilion">
+                    <div class="dvc-body">
+                        <div class="dvc-tag">All-Day Dining</div>
+                        <h3>The Pavilion</h3>
+                        <div class="gold-divider"><span>◆</span></div>
+                        <p>A vibrant celebration of world cuisines in an open, sun-drenched setting. Live cooking stations, international buffets, and à la carte — from Bihari litti chokha to Japanese sushi, all day, every day.</p>
+                        <div class="dvc-timing"><i class="far fa-clock"></i> Open 24 Hours</div>
+                        <div class="dvc-dress"><i class="fas fa-tshirt"></i> Smart Casual</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="dining-venue-card">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" alt="Tea Lounge">
+                    <div class="dvc-body">
+                        <div class="dvc-tag">Rooftop Lounge</div>
+                        <h3>Skyline — Rooftop Bar & Lounge</h3>
+                        <div class="gold-divider"><span>◆</span></div>
+                        <p>Bihar's highest al-fresco bar, perched atop ITC Royal Bihar with sweeping Ganges panoramas. Premium single malts, curated cocktails inspired by Bihari botanicals, and sunset views that redefine breathtaking.</p>
+                        <div class="dvc-timing"><i class="far fa-clock"></i> 6:00 PM – 1:00 AM</div>
+                        <div class="dvc-dress"><i class="fas fa-tshirt"></i> Smart Casual</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
